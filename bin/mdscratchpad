@@ -1,0 +1,14 @@
+#!/bin/bash
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+APP_DIR="$(cd "$SCRIPT_DIR/../app" && pwd)"
+README_PATH="$SCRIPT_DIR/../README.md"
+if [ -f "$README_PATH" ]; then
+  CONTENT=$(base64 -w 0 "$README_PATH")
+  cat > "$APP_DIR/startup-content.js" <<EOF
+window.__startupContent = "$CONTENT";
+window.__startupFileName = "README.md";
+EOF
+else
+  rm -f "$APP_DIR/startup-content.js"
+fi
+xdg-open "$APP_DIR/index.html"
